@@ -25,6 +25,9 @@ named by their FpML business center codes (e.g. GBLO for London) or, for a calen
 
 It calls the C API of fin-tools (the fin-tools_c-api library, as the Excel add-in does) through ctypes,
 so it needs nothing but Python itself and the library, which it looks for in its own folder (where the build puts both).
+(ctypes rather than a generator such as SWIG or a binding library such as nanobind or pybind11:
+no dependency, nothing to compile for Python, and the same C API as the Excel add-in;
+nanobind may come later, e.g. for a package to install with pip)
 
 Each calendar is the one known on the as-of date (today in UTC, unless set_as_of_date gives another),
 which is one setting for all the calls (as in the C API).
