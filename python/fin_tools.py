@@ -20,7 +20,7 @@
 # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 # SOFTWARE.
 
-"""The financial calendars of fin-calendar's static data (https://github.com/andreygorbachev/fin_calendar) from Python,
+"""The financial calendars of fin-calendar's static data (https://github.com/andreygorbachev/fin-calendar) from Python,
 named by their FpML business center codes (e.g. GBLO for London) or, for a calendar which has none, by a name of our own (e.g. US/SOFR).
 
 It calls the C API of fin-tools (the fin-tools_c-api library, as the Excel add-in does) through ctypes,

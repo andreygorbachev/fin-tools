@@ -1,6 +1,6 @@
 # fin-tools
 
-Tools for using the financial calendars of [fin-calendar](https://github.com/andreygorbachev/fin_calendar) outside C++: an Excel add-in and Python bindings.
+Tools for using the financial calendars of [fin-calendar](https://github.com/andreygorbachev/fin-calendar) outside C++: an Excel add-in and Python bindings.
 
 The calendars are named as in fin-calendar: by their FpML business center codes (e.g. `GBLO` for London, `EUTA` for TARGET, `USGS` for the US government securities market) or, for a calendar which has no FpML code, by a name of our own (e.g. `US/SOFR`). Each calendar is used as it was known on a given date (the as-of date), as fin-calendar keeps every version of it.
 

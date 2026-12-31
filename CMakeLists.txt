@@ -17,12 +17,12 @@ set(CALENDAR_BUILD_TESTS_AND_EXAMPLES Off)
 set(FIN-CALENDAR_BUILD_TESTS_AND_EXAMPLES Off)
 
 FetchContent_Declare(
-  fin_calendar
-  GIT_REPOSITORY https://github.com/andreygorbachev/fin_calendar.git
+  fin-calendar
+  GIT_REPOSITORY https://github.com/andreygorbachev/fin-calendar.git
   GIT_TAG        main
 )
 
-FetchContent_MakeAvailable(fin_calendar)
+FetchContent_MakeAvailable(fin-calendar)
 
 set(BUILD_GMOCK Off) # I am not sure if this meant to be used outside of googletest
 
