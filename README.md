@@ -1,6 +1,6 @@
 # fin-tools
 
-Tools for using the financial calendars of [fin-calendar](https://github.com/andreygorbachev/fin-calendar) outside C++: an Excel add-in and Python bindings.
+Tools for using the financial calendars of [fin-calendar](https://github.com/andreygorbachev/fin-calendar) outside C++: an Excel add-in, Python bindings and an HTTP server.
 
 The calendars are named as in fin-calendar: by their FpML business center codes (e.g. `GBLO` for London, `EUTA` for TARGET, `USGS` for the US government securities market) or, for a calendar which has no FpML code, by a name of our own (e.g. `US/SOFR`). Each calendar is used as it was known on a given date (the as-of date), as fin-calendar keeps every version of it.
 
@@ -26,6 +26,22 @@ print(fin_tools.is_business_day(today, "GBLO"))
 
 The functions are `is_business_day(day, calendar)`, `count_business_days(from_, until, calendar)` (both days included) and `set_as_of_date(day)`, which sets the date the calendars are known on for all the calls that follow (today in UTC until it is set). The days are `datetime.date`s; an error (e.g. an unknown calendar, or a day outside the calendar) raises `fin_tools.CalendarError` (a `ValueError`) with the reason, e.g. `unknown calendar: Europe/London`.
 
+## HTTP server
+
+`fin-calendar-server` answers the same questions over HTTP, with each calendar as it is known today (the days are always given; there is no default):
+
+```
+fin-calendar-server --port 8080
+curl "http://127.0.0.1:8080/is-business-day?calendar=GBLO&date=2026-12-31"
+{"calendar":"GBLO","date":"2026-12-31","is_business_day":true}
+curl "http://127.0.0.1:8080/count-business-days?calendar=US%2FSOFR&from=2026-12-01&until=2026-12-31"
+{"calendar":"US/SOFR","from":"2026-12-01","until":"2026-12-31","count":22}
+```
+
+An error (e.g. a missing parameter, a date which is not yyyy-mm-dd, an unknown calendar, or a day outside the calendar) is `400` with the reason, e.g. `{"error":"unknown calendar: Europe/London"}`. The server listens on `127.0.0.1` unless `--host` says otherwise (e.g. `--host 0.0.0.0` for every address of the machine), and on port 8080 unless `--port` does. It is built on [cpp-httplib](https://github.com/yhirose/cpp-httplib) (HTTP only, no HTTPS).
+
+The example (example/server) is a client in C++: it works out today in London itself (the server always needs the day) and asks a running fin-calendar-server whether it is a business day in GBLO, e.g. `fin-tools_example_server 127.0.0.1 8080`.
+
 ## Building
 
-CMake (3.28 or later) and a C++23 compiler with `<flat_set>`; fin-calendar, calendar and GoogleTest are fetched by CMake. CI builds and tests on Windows, Ubuntu and macOS.
+CMake (3.28 or later) and a C++23 compiler with `<flat_set>`; fin-calendar, calendar, cpp-httplib and GoogleTest are fetched by CMake. CI builds and tests on Windows, Ubuntu and macOS.

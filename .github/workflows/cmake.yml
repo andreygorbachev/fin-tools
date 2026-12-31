@@ -43,6 +43,19 @@ jobs:
       working-directory: ${{github.workspace}}/build/example/python
       run: python example.py
 
+    - name: Run the server example
+      # a fin-calendar-server in the background for the example to ask (it makes static data before it listens, so wait for it)
+      working-directory: ${{github.workspace}}/build
+      run: |
+        $server = Start-Process -FilePath .\server\src\${{env.BUILD_TYPE}}\fin-calendar-server.exe -ArgumentList '--port', '8080' -PassThru -NoNewWindow
+        try {
+          for ($i = 0; $i -lt 60; $i++) { curl.exe -s -o NUL http://127.0.0.1:8080/; if ($LASTEXITCODE -eq 0) { break }; Start-Sleep -Seconds 1 }
+          .\example\server\${{env.BUILD_TYPE}}\fin-tools_example_server.exe 127.0.0.1 8080
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        } finally {
+          Stop-Process -Id $server.Id
+        }
+
   linux-build:
     # The CMake configure and build commands are platform agnostic and should work equally well on Windows or Mac.
     # You can convert this to a matrix build if you need cross-platform coverage.
@@ -73,6 +86,16 @@ jobs:
       # (the Excel example can not be run here)
       working-directory: ${{github.workspace}}/build/example/python
       run: python3 example.py
+
+    - name: Run the server example
+      # a fin-calendar-server in the background for the example to ask (it makes static data before it listens, so wait for it)
+      working-directory: ${{github.workspace}}/build
+      run: |
+        ./server/src/fin-calendar-server --port 8080 &
+        server=$!
+        trap 'kill $server' EXIT
+        for i in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+        ./example/server/fin-tools_example_server 127.0.0.1 8080
 
   linux-sanitizers:
     # The same as linux-build, but built with AddressSanitizer and UndefinedBehaviorSanitizer,
@@ -125,3 +148,13 @@ jobs:
       # (the Excel example can not be run here)
       working-directory: ${{github.workspace}}/build/example/python
       run: python3 example.py
+
+    - name: Run the server example
+      # a fin-calendar-server in the background for the example to ask (it makes static data before it listens, so wait for it)
+      working-directory: ${{github.workspace}}/build
+      run: |
+        ./server/src/fin-calendar-server --port 8080 &
+        server=$!
+        trap 'kill $server' EXIT
+        for i in $(seq 60); do curl -s -o /dev/null http://127.0.0.1:8080/ && break; sleep 1; done
+        ./example/server/fin-tools_example_server 127.0.0.1 8080
