@@ -38,6 +38,8 @@
 
 
 
+// dates are passed as text in the ISO 8601 format yyyy-mm-dd (e.g. "2023-05-01")
+
 extern "C" FIN_TOOLS_API int SetAsOfDate(const char* date) noexcept;
 
 extern "C" FIN_TOOLS_API int IsBusinessDay(
