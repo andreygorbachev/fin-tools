@@ -74,6 +74,26 @@ static auto _last_error_message() -> std::string
 	return buffer;
 }
 
+TEST(dll, null_parameters)
+{
+	auto result = int{};
+
+	EXPECT_EQ(Failure, SetAsOfDate(nullptr));
+
+	EXPECT_EQ(Failure, IsBusinessDay(nullptr, "GBLO", &result));
+	EXPECT_EQ(Failure, IsBusinessDay("2023-05-02", nullptr, &result));
+	EXPECT_EQ("calendar is null", _last_error_message());
+	EXPECT_EQ(Failure, IsBusinessDay("2023-05-02", "GBLO", nullptr));
+	EXPECT_EQ("result is null", _last_error_message());
+
+	EXPECT_EQ(Failure, CountBusinessDays(nullptr, "2023-05-03", "GBLO", &result));
+	EXPECT_EQ(Failure, CountBusinessDays("2023-04-28", nullptr, "GBLO", &result));
+	EXPECT_EQ(Failure, CountBusinessDays("2023-04-28", "2023-05-03", nullptr, &result));
+	EXPECT_EQ("calendar is null", _last_error_message());
+	EXPECT_EQ(Failure, CountBusinessDays("2023-04-28", "2023-05-03", "GBLO", nullptr));
+	EXPECT_EQ("result is null", _last_error_message());
+}
+
 TEST(dll, GetLastErrorMessage_1)
 {
 	auto result = int{};

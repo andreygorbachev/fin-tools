@@ -14,6 +14,7 @@ target_sources(${PROJECT_NAME} PRIVATE
   ../include/error_codes.h # should target_include_directories take care of a path here?
   ../include/return.h
   ../include/as_of_date.h
+  ../include/check.h
 )
 
 target_link_libraries(${PROJECT_NAME} PUBLIC

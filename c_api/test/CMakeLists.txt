@@ -2,6 +2,7 @@ project("${PROJECT_NAME}_test" LANGUAGES CXX)
 
 add_executable(${PROJECT_NAME}
   as_of_date.cpp
+  check.cpp
   return.cpp
   dll.cpp
 )

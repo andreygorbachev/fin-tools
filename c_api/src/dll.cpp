@@ -25,6 +25,7 @@
 #include <parse.h>
 #include "return.h"
 #include "as_of_date.h"
+#include "check.h"
 #include "error_codes.h"
 
 #include <period.h>
@@ -94,6 +95,9 @@ extern "C" FIN_TOOLS_API int IsBusinessDay(
 {
 	try
 	{
+		CheckNotNull(calendar, "calendar");
+		CheckNotNull(result, "result");
+
 		const auto dt = ToYearMonthDay(date);
 		const auto& cal = locate_calendar(calendar, GetAsOfDate());
 
@@ -118,6 +122,9 @@ extern "C" FIN_TOOLS_API int CountBusinessDays(
 {
 	try
 	{
+		CheckNotNull(calendar, "calendar");
+		CheckNotNull(result, "result");
+
 		const auto period = days_period{ ToYearMonthDay(from), ToYearMonthDay(until) };
 		const auto& cal = locate_calendar(calendar, GetAsOfDate());
 
