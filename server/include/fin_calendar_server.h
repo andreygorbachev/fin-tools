@@ -115,7 +115,7 @@ inline auto _date(const std::optional<std::string>& value, const std::string_vie
 }
 
 // the calendar as it is known today (in UTC)
-inline auto _calendar(const std::string& name, const std::chrono::system_clock::time_point now) -> const gregorian::calendar&
+inline auto _calendar(const std::string& name, const std::chrono::system_clock::time_point now) -> const gregorian::calendar*
 {
 	const auto today = std::chrono::year_month_day{ std::chrono::floor<std::chrono::days>(now) };
 	return fin_calendar::static_data::locate_calendar(name, today);
@@ -133,7 +133,7 @@ inline auto is_business_day_request(
 	{
 		const auto& name = _required(calendar, "calendar");
 		const auto day = _date(date, "date");
-		const auto result = _calendar(name, now).is_business_day(day);
+		const auto result = _calendar(name, now)->is_business_day(day);
 
 		return server_response{ 200, std::format("{{\"calendar\":{},\"date\":\"{}\",\"is_business_day\":{}}}", _json(name), day, result) };
 	}
@@ -156,7 +156,7 @@ inline auto count_business_days_request(
 		const auto& name = _required(calendar, "calendar");
 		const auto f = _date(from, "from");
 		const auto u = _date(until, "until");
-		const auto result = _calendar(name, now).count_business_days(gregorian::util::days_period{ f, u });
+		const auto result = _calendar(name, now)->count_business_days(gregorian::util::days_period{ f, u });
 
 		return server_response{ 200, std::format("{{\"calendar\":{},\"from\":\"{}\",\"until\":\"{}\",\"count\":{}}}", _json(name), f, u, result) };
 	}

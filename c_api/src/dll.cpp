@@ -99,9 +99,9 @@ extern "C" FIN_TOOLS_API int IsBusinessDay(
 		CheckNotNull(result, "result");
 
 		const auto dt = ToYearMonthDay(date);
-		const auto& cal = locate_calendar(calendar, GetAsOfDate());
+		const auto cal = locate_calendar(calendar, GetAsOfDate());
 
-		*result = ToInt(cal.is_business_day(dt)); // we assume that bool is not a good idea in DLL
+		*result = ToInt(cal->is_business_day(dt)); // we assume that bool is not a good idea in DLL
 	}
 	catch (...)
 	{
@@ -126,9 +126,9 @@ extern "C" FIN_TOOLS_API int CountBusinessDays(
 		CheckNotNull(result, "result");
 
 		const auto period = days_period{ ToYearMonthDay(from), ToYearMonthDay(until) };
-		const auto& cal = locate_calendar(calendar, GetAsOfDate());
+		const auto cal = locate_calendar(calendar, GetAsOfDate());
 
-		*result = ToInt(cal.count_business_days(period)); // we assume that unsigned is not a good idea in DLL
+		*result = ToInt(cal->count_business_days(period)); // we assume that unsigned is not a good idea in DLL
 	}
 	catch (...)
 	{
